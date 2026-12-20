@@ -209,14 +209,14 @@ app/src/main/java/com/example/
 - جهاز أو محاكي أندرويد يعمل بنظام **Android 7.0 (API 24)** أو أحدث.
 
 ### تثبيت ملف الـ APK
-1. حمّل ملف `app-debug.apk` الأحدث من صفحة الإصدارات في المستودع.
+1. حمّل أحدث إصدار موقّع من **[صفحة الإصدارات](https://github.com/abdullah4xx/svgv/releases/latest)** (ملف `SVGV-v*.apk`).
 2. انقل الملف أو افتحه على جهاز الأندرويد ووافق على التثبيت.
 
 ### البناء من المصدر (Build from Source)
 استنسخ المستودع وقم بالبناء باستخدام Gradle:
 
 ```bash
-git clone https://github.com/abdullah4xx2/svgv.git
+git clone https://github.com/abdullah4xx/svgv.git
 cd svgv
 
 # بناء نسخة الـ APK للتجربة

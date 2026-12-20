@@ -209,7 +209,7 @@ app/src/main/java/com/example/
 - An Android device or emulator running **Android 7.0 (API level 24)** or higher.
 
 ### Installing the APK
-1. Download the latest `app-debug.apk` from the repository releases or build output.
+1. Download the latest signed release from **[GitHub Releases](https://github.com/abdullah4xx/svgv/releases/latest)** (`SVGV-v*.apk`).
 2. Transfer or download the APK to your Android device.
 3. Enable installation from unknown sources if prompted, and install.
 
@@ -217,7 +217,7 @@ app/src/main/java/com/example/
 Clone the repository and compile using the Gradle wrapper:
 
 ```bash
-git clone https://github.com/abdullah4xx2/svgv.git
+git clone https://github.com/abdullah4xx/svgv.git
 cd svgv
 
 # Build the debug APK
