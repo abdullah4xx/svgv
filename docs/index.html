@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG Viewer — Dark Vector Browser &amp; Inspector for Android</title>
+  <meta name="description" content="A permanent dark-mode Android SVG viewer built for opening, browsing, zooming, and inspecting local vector graphics completely offline." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#1F211C"/>
+          <path d="M32 12 L52 32 L32 52 L12 32 Z" fill="none" stroke="#D0F36A" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M21 39 C26 24, 38 40, 43 25" fill="none" stroke="#F2F3EE" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="21" cy="39" r="3" fill="#F2F3EE"/>
+          <circle cx="43" cy="25" r="3" fill="#D0F36A"/>
+        </svg>
+        <span>SVG Viewer</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#screens">Screens</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-cta" href="#setup">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Android • Permanent Dark Mode</span>
+          </div>
+          <h1 class="hero-title">Inspect every <em>path</em>, curve, and frame.</h1>
+          <p class="hero-copy">
+            A calm, matte-dark Android viewer built solely for local SVG files. Open vectors from device storage, play animated graphics, zoom up to 16×, and check transparency without leaving offline privacy behind.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#setup">Start Using SVG Viewer</a>
+            <a class="btn-secondary" href="#capabilities">Explore Capabilities</a>
+          </div>
+          <div class="hero-specs">
+            <div class="spec-item">
+              <span class="spec-label">Permissions</span>
+              <span class="spec-value">Zero storage access</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Playback</span>
+              <span class="spec-value">Static &amp; Animated</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Network</span>
+              <span class="spec-value">100% Offline</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Canvas Stage modeled on the Android Viewer -->
+        <div class="stage-shell" aria-label="Interactive SVG Viewer preview">
+          <div class="stage-samples">
+            <div class="sample-tabs" role="group" aria-label="Sample vector files">
+              <button class="chip" type="button" data-sample="orbital" aria-pressed="true">orbital-beacon.svg</button>
+              <button class="chip" type="button" data-sample="crest" aria-pressed="false">bezier-crest.svg</button>
+              <button class="chip" type="button" data-sample="compass" aria-pressed="false">vector-dial.svg</button>
+            </div>
+            <label class="file-upload-btn" tabindex="0">
+              <span>+ Try local .svg</span>
+              <input id="local-svg-input" type="file" accept=".svg,image/svg+xml" hidden />
+            </label>
+          </div>
+
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-topbar">
+              <div class="stage-file-meta">
+                <span class="stage-filename" id="stage-filename">orbital-beacon.svg</span>
+                <div class="stage-subline">
+                  <span id="stage-dimensions">240 × 240</span>
+                  <span class="animated-pill" id="stage-animated-badge">• Animated</span>
+                </div>
+              </div>
+              <button class="icon-btn" id="btn-info-toggle" type="button" aria-label="File information" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <line x1="12" y1="10" x2="12" y2="16"/>
+                  <circle cx="12" cy="7" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="stage-canvas-frame" id="stage-canvas-frame" aria-live="polite"></div>
+
+            <aside class="stage-info-drawer" id="stage-info-drawer" hidden aria-label="File Information">
+              <div class="drawer-title">File Information</div>
+              <div class="drawer-row"><span>File name</span><span id="info-name">orbital-beacon.svg</span></div>
+              <div class="drawer-row"><span>File size</span><span id="info-size">1.4 KB</span></div>
+              <div class="drawer-row"><span>Dimensions</span><span id="info-dimensions">240 × 240</span></div>
+              <div class="drawer-row"><span>ViewBox</span><span id="info-viewbox">0 0 240 240</span></div>
+              <div class="drawer-row"><span>Vector nodes</span><span id="info-nodes">11</span></div>
+              <div class="drawer-row"><span>Playback</span><span id="info-playback">Animated</span></div>
+              <div class="drawer-row"><span>Privacy</span><span>Local only</span></div>
+            </aside>
+
+            <div class="stage-controls" role="toolbar" aria-label="Canvas controls">
+              <button class="icon-btn" id="btn-zoom-out" type="button" aria-label="Zoom out">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <button class="zoom-readout" id="btn-zoom-reset" type="button" aria-label="Reset zoom to 100 percent">100%</button>
+              <button class="icon-btn" id="btn-zoom-in" type="button" aria-label="Zoom in">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-fit" type="button" aria-label="Fit to screen">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="btn-play-toggle" type="button" aria-label="Pause animation" aria-pressed="true"></button>
+              <button class="icon-btn" id="btn-bg-toggle" type="button" aria-label="Toggle checkerboard background" aria-pressed="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Designed for one job, refined down to the pixel.</h2>
+          <p class="section-lead">No bloated file-manager clutter, no editing toolbars, and no distracting light flashes.</p>
+        </div>
+
+        <div class="capability-grid">
+          <article class="capability-cell">
+            <span class="cell-index">01 / CANVAS</span>
+            <h3>Fluid Zoom &amp; Transparency</h3>
+            <p>Pinch smoothly up to 16×, double-tap to inspect sharp curves, and switch between calibrated dark and checkerboard backdrops.</p>
+          </article>
+
+          <article class="capability-cell">
+            <span class="cell-index">02 / MOTION</span>
+            <h3>Animated Vector Playback</h3>
+            <p>Plays SMIL and CSS-animated SVG files directly in the viewer with an instant Play/Pause toggle whenever motion is present.</p>
+          </article>
+
+          <article class="capability-cell">
+            <span class="cell-index">03 / LIBRARY</span>
+            <h3>Folder &amp; File Indexing</h3>
+            <p>Open single files or link local folders with real vector previews, recent history, favorites pinning, and quick sorting.</p>
+          </article>
+
+          <article class="capability-cell">
+            <span class="cell-index">04 / SEARCH</span>
+            <h3>Instant Name Filtering</h3>
+            <p>Jump straight to any indexed SVG by name with keyboard-first search and immediate visual thumbnails.</p>
+          </article>
+
+          <article class="capability-cell">
+            <span class="cell-index">05 / METADATA</span>
+            <h3>Built-in File Inspector</h3>
+            <p>Check exact file size, declared dimensions, viewBox, aspect ratio, vector node count, and playback status in one sheet.</p>
+          </article>
+
+          <article class="capability-cell">
+            <span class="cell-index">06 / INTENTS</span>
+            <h3>Open From Anywhere</h3>
+            <p>Tap any <code>.svg</code> file in your Android file manager or share sheet to launch it directly into the viewer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Three calm surfaces. Zero clutter.</h2>
+          <p class="section-lead">Consistent matte charcoal surfaces keep your artwork as the brightest object on screen.</p>
+        </div>
+
+        <div class="screens-grid">
+          <div class="screen-column">
+            <div class="phone-frame" aria-hidden="true">
+              <div class="mock-bar">
+                <span>SVG Viewer</span>
+                <span style="color: var(--text-secondary); font-size: 0.72rem;">All Files • 18 SVGs</span>
+              </div>
+              <div class="mock-chips">
+                <span class="mock-chip active">All</span>
+                <span class="mock-chip">Recent</span>
+                <span class="mock-chip">Favorites</span>
+              </div>
+              <div class="mock-folders">
+                <div class="mock-folder">
+                  <strong>Brand Marks</strong>
+                  <span>12 SVGs</span>
+                </div>
+                <div class="mock-folder">
+                  <strong>UI Icons</strong>
+                  <span>6 SVGs</span>
+                </div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-thumb">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D0F36A" stroke-width="2">
+                    <polygon points="12,3 21,12 12,21 3,12"/>
+                  </svg>
+                </div>
+                <div class="mock-row-text">
+                  <strong>orbital-beacon.svg</strong>
+                  <span>1.4 KB • 240 × 240</span>
+                </div>
+              </div>
+              <div class="mock-row">
+                <div class="mock-thumb">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2F3EE" stroke-width="2">
+                    <circle cx="12" cy="12" r="7"/>
+                  </svg>
+                </div>
+                <div class="mock-row-text">
+                  <strong>bezier-crest.svg</strong>
+                  <span>1.1 KB • 240 × 240</span>
+                </div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Library &amp; Folders</h3>
+              <p>Filter between All, Recent, and Favorites or browse linked device folders.</p>
+            </div>
+          </div>
+
+          <div class="screen-column">
+            <div class="phone-frame" aria-hidden="true">
+              <div class="mock-bar">
+                <span>orbital-beacon.svg</span>
+                <span style="color: var(--accent-lime); font-size: 0.72rem;">• Animated</span>
+              </div>
+              <div style="flex: 1; display: grid; place-items: center;">
+                <svg width="128" height="128" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="76" fill="none" stroke="#393C34" stroke-width="2" stroke-dasharray="6 6"/>
+                  <path d="M120 42 L198 120 L120 198 L42 120 Z" fill="none" stroke="#D0F36A" stroke-width="3"/>
+                  <path d="M84 140 C102 90, 138 150, 156 100" fill="none" stroke="#F2F3EE" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div style="align-self: center; display: flex; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface-elevated); font-family: var(--font-mono); font-size: 0.72rem;">
+                <span>−</span>
+                <span style="color: var(--accent-lime);">250%</span>
+                <span>+</span>
+                <span>⏸</span>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Focused Viewer</h3>
+              <p>Tap anywhere to hide controls and inspect vectors edge-to-edge.</p>
+            </div>
+          </div>
+
+          <div class="screen-column">
+            <div class="phone-frame" aria-hidden="true">
+              <div class="mock-bar">
+                <span>File Information</span>
+                <span style="color: var(--text-muted); font-size: 0.72rem;">SVG</span>
+              </div>
+              <div class="mock-inspector">
+                <div><span>Dimensions</span><span>240 × 240</span></div>
+                <div><span>ViewBox</span><span>0 0 240 240</span></div>
+                <div><span>Aspect ratio</span><span>1:1</span></div>
+                <div><span>Vector nodes</span><span>11</span></div>
+                <div><span>Playback</span><span style="color: var(--accent-lime);">Animated</span></div>
+                <div><span>Privacy</span><span>Local only</span></div>
+              </div>
+            </div>
+            <div class="screen-caption">
+              <h3>Clean Inspector</h3>
+              <p>Key technical metrics presented cleanly without inspecting raw markup.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container split-layout">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Security &amp; Offline Guarantee</span>
+          </div>
+          <h2 class="section-title">Your files never leave your phone.</h2>
+          <p class="section-lead" style="margin-top: 16px;">
+            SVG files can contain embedded scripts or remote links. SVG Viewer neutralizes active markup and blocks external requests before rendering a single pixel.
+          </p>
+          <dl class="spec-table" style="margin-top: 24px;">
+            <div class="spec-row">
+              <dt>Storage Model</dt>
+              <dd>Android System Picker Only</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Broad Media Permissions</dt>
+              <dd>None Requested</dd>
+            </div>
+            <div class="spec-row">
+              <dt>External URLs &amp; Scripts</dt>
+              <dd>Stripped &amp; Blocked</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Compatibility</dt>
+              <dd>Android 7.0+ (API 24+)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div id="setup">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Quick Start</span>
+          </div>
+          <h2 class="section-title" style="margin-bottom: 24px;">Ready in three steps.</h2>
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Open an SVG or Link a Folder</h3>
+                <p>Use the floating action button to open any <code>.svg</code> file or keep a folder synced inside your local library.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Inspect &amp; Toggle Playback</h3>
+                <p>Pinch to zoom, double-tap to focus, toggle checkerboard transparency, and pause or play animated vectors.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Pin Favorites &amp; Check Info</h3>
+                <p>Bookmark frequently used graphics and view file size, dimensions, viewBox, and node count anytime.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>SVG Viewer — Permanent Dark Mode Vector Browser for Android</span>
+      <span>Built for offline local inspection</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

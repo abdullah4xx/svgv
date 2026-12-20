@@ -1,0 +1,6 @@
+{
+  "name": "SVG Viewer",
+  "description": "A permanent dark-mode native Android SVG viewer and file browser with smooth zoom, pan, favorites, search, and offline Storage Access Framework support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
