@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&amp;family=JetBrains+Mono:wght@600&amp;display=swap');
+      .title {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-weight: 800;
+        font-size: 42px;
+        letter-spacing: 0.08em;
+        fill: #F2F4F3;
+      }
+      .accent {
+        fill: #D0F36A;
+      }
+      .subline {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 600;
+        font-size: 10.5px;
+        letter-spacing: 0.22em;
+        fill: #858E8A;
+        text-transform: uppercase;
+      }
+    </style>
+  </defs>
+
+  <!-- Wordmark Letters -->
+  <text x="4" y="44" class="title">
+    SVG<tspan class="accent">V</tspan>
+  </text>
+
+  <!-- Technical descriptor line -->
+  <text x="6" y="66" class="subline">
+    Vector Viewer • Android
+  </text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" width="420" height="96">
+  <defs>
+    <linearGradient id="logoMarkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B1E1F"/>
+      <stop offset="100%" stop-color="#111314"/>
+    </linearGradient>
+    <linearGradient id="logoLime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0F36A"/>
+      <stop offset="100%" stop-color="#B2E048"/>
+    </linearGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=JetBrains+Mono:wght@600&amp;display=swap');
+      .logo-title {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        font-weight: 800;
+        font-size: 40px;
+        letter-spacing: 0.08em;
+        fill: #F2F4F3;
+      }
+      .logo-accent {
+        fill: #D0F36A;
+      }
+      .logo-sub {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 600;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        fill: #8E9994;
+        text-transform: uppercase;
+      }
+    </style>
+  </defs>
+
+  <!-- Left Icon Mark -->
+  <g transform="translate(8, 8)">
+    <rect width="80" height="80" rx="22" fill="url(#logoMarkBg)" stroke="#2B302E" stroke-width="1.8"/>
+    <line x1="16" y1="40" x2="64" y2="40" stroke="#252A28" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="40" y1="16" x2="40" y2="64" stroke="#252A28" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <path d="M40 14 L66 40 L40 66 L14 40 Z" fill="none" stroke="url(#logoLime)" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="27" y1="49" x2="33" y2="30" stroke="#5E6662" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <line x1="53" y1="31" x2="47" y2="50" stroke="#5E6662" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <path d="M27 49 C33 30, 47 50, 53 31" fill="none" stroke="#F2F4F3" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="27" cy="49" r="3.2" fill="#F2F4F3"/>
+    <circle cx="53" cy="31" r="3.2" fill="#D0F36A"/>
+  </g>
+
+  <!-- Right Typography Lockup -->
+  <g transform="translate(108, 0)">
+    <text x="0" y="52" class="logo-title">
+      SVG<tspan class="logo-accent">V</tspan>
+    </text>
+    <text x="2" y="74" class="logo-sub">
+      SVG Viewer • Android
+    </text>
+  </g>
+</svg>

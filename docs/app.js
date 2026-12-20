@@ -1,4 +1,8 @@
 (() => {
+  /* ==========================================================================
+     SVGV Interactive Engine & Bilingual System
+     ========================================================================== */
+
   const SAMPLES = {
     orbital: {
       name: 'orbital-beacon.svg',
@@ -74,7 +78,187 @@
     }
   };
 
+  const I18N = {
+    en: {
+      langBtn: 'العربية',
+      navCapabilities: 'Capabilities',
+      navScreens: 'Screens',
+      navEngine: 'SVG Engine',
+      navPrivacy: 'Privacy',
+      navGetStarted: 'Get Started',
+      eyebrow: 'Android • Permanent Dark Mode',
+      heroTitle: 'Inspect every <em>path</em>, curve, and frame.',
+      heroCopy: 'A calm, matte-dark Android viewer built solely for local SVG files. Open vectors from device storage, play animated graphics, zoom up to 16×, and check transparency without leaving offline privacy behind.',
+      btnStart: 'Start Using SVGV',
+      btnExplore: 'Explore Engine',
+      specPermsLabel: 'Permissions',
+      specPermsVal: 'Zero storage access',
+      specPlaybackLabel: 'Playback',
+      specPlaybackVal: 'Static & Animated',
+      specNetLabel: 'Network',
+      specNetVal: '100% Offline',
+      uploadBtn: '+ Try local .svg',
+      capTitle: 'Designed for one job, refined down to the pixel.',
+      capLead: 'No bloated file-manager clutter, no editing toolbars, and no distracting light flashes.',
+      c1Title: 'Fluid Zoom & Transparency',
+      c1Text: 'Pinch smoothly up to 16×, double-tap to inspect sharp curves, and switch between calibrated dark and checkerboard backdrops.',
+      c2Title: 'Animated Vector Playback',
+      c2Text: 'Plays SMIL and CSS-animated SVG files directly in the viewer with an instant Play/Pause toggle whenever motion is present.',
+      c3Title: 'Folder & File Indexing',
+      c3Text: 'Open single files or link local folders with real vector previews, recent history, favorites pinning, and quick sorting.',
+      c4Title: 'Instant Name Filtering',
+      c4Text: 'Jump straight to any indexed SVG by name with keyboard-first search and immediate visual thumbnails.',
+      c5Title: 'Built-in File Inspector',
+      c5Text: 'Check exact file size, declared dimensions, viewBox, aspect ratio, vector node count, and playback status in one sheet.',
+      c6Title: 'Open From Anywhere',
+      c6Text: 'Tap any .svg file in your Android file manager or share sheet to launch it directly into the viewer.',
+      screensTitle: 'Authentic Android Screenshots',
+      screensLead: 'Real captures from the actual Android application running in permanent dark mode.',
+      sc1Title: 'Library & Folders',
+      sc1Desc: 'Manage indexed files and linked directories.',
+      sc2Title: 'Precision 16× Viewer',
+      sc2Desc: 'Pinch-to-zoom with floating control pill.',
+      sc3Title: 'Metadata Inspector',
+      sc3Desc: 'Slide-up sheet with technical XML metrics.',
+      sc4Title: 'Real-time Search',
+      sc4Desc: 'Fast query matching with highlighted names.',
+      artTitle: 'Precision in Motion',
+      artCopy: 'SVGV represents vector graphics as they were meant to be explored: clean coordinate geometry, articulated Bézier curves, and smooth responsive playback.',
+      engineTitle: 'Multi-Layered Vector Engine',
+      engineLead: 'Designed for accuracy, memory safety, and complete offline protection.',
+      thCapability: 'Capability',
+      thStatus: 'Status',
+      thNotes: 'Engine Details',
+      statusSupported: 'Supported',
+      statusBlocked: 'Blocked & Stripped',
+      row1Notes: 'Rendered with hardware anti-aliasing via AndroidSVG',
+      row2Notes: 'Full linear & radial support across fills and strokes',
+      row3Notes: 'Handled cleanly on native Android Canvas',
+      row4Notes: 'Executed inside hardened, JS-disabled container',
+      row5Notes: 'Sanitized and preserved for 60 FPS motion',
+      row6Notes: 'Neutralized before parsing to prevent XSS attacks',
+      row7Notes: 'External resource calls return 403 Forbidden',
+      privTitle: 'Your files never leave your phone.',
+      privLead: 'SVG files can contain embedded scripts or remote links. SVGV neutralizes active markup and blocks external requests before rendering a single pixel.',
+      rowStorageLabel: 'Storage Model',
+      rowStorageVal: 'Android System Picker Only',
+      rowPermsLabel: 'Broad Media Permissions',
+      rowPermsVal: 'None Requested',
+      rowExtLabel: 'External URLs & Scripts',
+      rowExtVal: 'Stripped & Blocked',
+      rowCompLabel: 'Compatibility',
+      rowCompVal: 'Android 7.0+ (API 24+)',
+      stepTitle: 'Ready in three steps.',
+      step1Title: 'Download or Build',
+      step1Text: 'Grab the debug APK from the releases or build locally with the Gradle wrapper.',
+      step2Title: 'Open an SVG or Link a Folder',
+      step2Text: 'Use the floating action button to open any .svg file or keep a folder synced in your local library.',
+      step3Title: 'Inspect & Zoom',
+      step3Text: 'Pinch to zoom up to 16×, toggle checkerboard transparency, and pause or play animated vectors.',
+      footerTagline: 'SVGV — Permanent Dark Mode Vector Browser for Android',
+      footerOffline: 'Built for offline local inspection • Apache 2.0 License',
+      infoTitle: 'File Information',
+      infoName: 'File name',
+      infoSize: 'File size',
+      infoDims: 'Dimensions',
+      infoViewBox: 'ViewBox',
+      infoNodes: 'Vector nodes',
+      infoPlayback: 'Playback',
+      infoPrivacy: 'Privacy',
+      infoPrivacyVal: 'Local only'
+    },
+    ar: {
+      langBtn: 'English',
+      navCapabilities: 'المميزات',
+      navScreens: 'الشاشات',
+      navEngine: 'محرك SVG',
+      navPrivacy: 'الخصوصية',
+      navGetStarted: 'ابدأ الآن',
+      eyebrow: 'أندرويد • نمط داكن دائم',
+      heroTitle: 'افحص كل <em>مسار</em>، ومنحنى، وإطار بدقة.',
+      heroCopy: 'عارض أندرويد هادئ بنمط داكن فاحم، مخصص لملفات SVG المحلية. افتح الرسوميات الشعاعية من جهازك، وشغّل الحركات، وكبّر حتى 16 ضعفاً، وافحص الشفافية دون التنازل عن الخصوصية دون إنترنت.',
+      btnStart: 'ابدأ استخدام SVGV',
+      btnExplore: 'استكشف المحرك',
+      specPermsLabel: 'الأذونات',
+      specPermsVal: 'صفر أذونات تخزين',
+      specPlaybackLabel: 'التشغيل',
+      specPlaybackVal: 'ثابت ومتحرك',
+      specNetLabel: 'الشبكة',
+      specNetVal: '100% دون إنترنت',
+      uploadBtn: '+ جرّب ملف .svg محلي',
+      capTitle: 'مُصمم لمهمة واحدة، ومُتقن حتى أدق بكسل.',
+      capLead: 'بلا فوضى مديري الملفات العامة، وبلا أشرطة تعديل مزعجة، وبلا ومضات بيضاء ساطعة.',
+      c1Title: 'تكبير ناعم وفحص الشفافية',
+      c1Text: 'تكبير تدريجي حتى 16×، نقر مزدوج لتركيز المنحنيات، وتبديل فوري بين الخلفية الداكنة وخلفية المربعات.',
+      c2Title: 'تشغيل الرسوميات المتحركة',
+      c2Text: 'تشغيل مباشر لحركات SMIL و CSS مع زر إيقاف وتشغيل فوري عند وجود حركة داخل الملف.',
+      c3Title: 'فهرسة المجلدات والملفات',
+      c3Text: 'فتح ملفات مفردة أو ربط مجلدات كاملة مع معاينات مصغرة حقيقية وسجل للملفات الأخيرة والمفضلة.',
+      c4Title: 'بحث فوري بالاسم',
+      c4Text: 'انتقل مباشرة لأي ملف مفهرس بالاسم مع بحث فوري من لوحة المفاتيح ومعاينات بصرية سريعة.',
+      c5Title: 'فاحص بيانات مدمج',
+      c5Text: 'تحقق من الحجم، الأبعاد المحددة، الـ viewBox، نسبة الأبعاد، عدد العقد، وحالة الحركة بلمسة واحدة.',
+      c6Title: 'فتح من أي تطبيق',
+      c6Text: 'انقر على أي ملف .svg في مدير ملفات أندرويد أو عبر قائمة المشاركة ليفتح مباشرة داخل العارض.',
+      screensTitle: 'شاشات حقيقية من تطبيق أندرويد',
+      screensLead: 'لقطات حقيقية من التطبيق الفعلي وهو يعمل بالنمط الداكن الدائم على نظام أندرويد.',
+      sc1Title: 'المكتبة والمجلدات',
+      sc1Desc: 'إدارة الملفات المفهرسة والمجلدات المرتبطة.',
+      sc2Title: 'عارض بدقة تكبير 16×',
+      sc2Desc: 'تكبير ناعم مع شريط تحكم عائم مريح.',
+      sc3Title: 'فاحص البيانات التقنية',
+      sc3Desc: 'بطاقة منبثقة تفحص مواصفات ملف الـ XML.',
+      sc4Title: 'البحث الفوري بالاسم',
+      sc4Desc: 'تصفية سريعة مع إبراز الاسم المطابق.',
+      artTitle: 'الدقة في الحركة',
+      artCopy: 'يُقدم تطبيق SVGV الرسوميات الشعاعية كما ينبغي استكشافها: إحداثيات هندسية نقية، ومنحنيات بيزييه متقنة، وتشغيل حركي سلس وسريع.',
+      engineTitle: 'معمارية معالجة شعاعية متعددة الطبقات',
+      engineLead: 'مُصممة للدقة الفائقة، وأمان الذاكرة، والحماية التامة دون اتصال بالإنترنت.',
+      thCapability: 'القدرة البرمجية',
+      thStatus: 'الحالة',
+      thNotes: 'تفاصيل المحرك',
+      statusSupported: 'مدعوم بالكامل',
+      statusBlocked: 'محظور ومحذوف',
+      row1Notes: 'رسم مباشر مع تنعيم الحواف العتادي عبر AndroidSVG',
+      row2Notes: 'دعم كامل للتدرجات الخطية والدائرية على التعبئة والحدود',
+      row3Notes: 'معالجة دقيقة على كانفاس أندرويد الأصلي',
+      row4Notes: 'تشغيل آمن في بيئة معزولة دون جافاسكريبت',
+      row5Notes: 'تنقية القواعد وتشغيلها بسرعة 60 إطاراً في الثانية',
+      row6Notes: 'حذف الأكواد قبل المعالجة لحماية الجهاز من هجمات XSS',
+      row7Notes: 'أي استدعاء لشبكة خارجية يُحظر برمز 403 Forbidden',
+      privTitle: 'ملفاتك لا تغادر هاتفك إطلاقاً.',
+      privLead: 'يمكن لملفات SVG أن تحتوي على أكواد خبيثة أو روابط خارجية. يقوم SVGV بتجريد الأكواد وحظر الطلبات قبل رسم أي بكسل.',
+      rowStorageLabel: 'نموذج الوصول للتخزين',
+      rowStorageVal: 'منتقي نظام أندرويد الرسمي فقط',
+      rowPermsLabel: 'أذونات الوسائط الشاملة',
+      rowPermsVal: 'لا يطلب أي أذونات تخزين',
+      rowExtLabel: 'الروابط الخارجية والأكواد',
+      rowExtVal: 'تُحذف وتُحظر تماماً',
+      rowCompLabel: 'التوافقية',
+      rowCompVal: 'أندرويد 7.0 وأحدث (API 24+)',
+      stepTitle: 'جاهز للاستخدام في 3 خطوات.',
+      step1Title: 'التحميل أو البناء',
+      step1Text: 'حمّل ملف الـ APK المباشر من صفحة الإصدارات أو ابنه محلياً عبر أداة Gradle.',
+      step2Title: 'افتح ملفاً أو اربط مجلداً',
+      step2Text: 'استخدم الزر العائم لفتح أي ملف .svg أو مزامنة مجلد محلي بالكامل داخل مكتبتك.',
+      step3Title: 'افحص وكبّر بحرية',
+      step3Text: 'كبّر حتى 16×، بدّل خلفية المربعات لفحص الشفافية، وشغّل الحركات أو أوقفها مؤقتاً.',
+      footerTagline: 'SVGV — عارض ومستكشف ملفات SVG بالنمط الداكن لأندرويد',
+      footerOffline: 'صُمم للفحص والاستعراض المحلي دون إنترنت • رخصة Apache 2.0',
+      infoTitle: 'معلومات الملف',
+      infoName: 'اسم الملف',
+      infoSize: 'حجم الملف',
+      infoDims: 'الأبعاد',
+      infoViewBox: 'ViewBox',
+      infoNodes: 'العقد الشعاعية',
+      infoPlayback: 'التشغيل',
+      infoPrivacy: 'الخصوصية',
+      infoPrivacyVal: 'محلي فقط'
+    }
+  };
+
   const state = {
+    lang: localStorage.getItem('svgv_lang') || 'en',
     zoom: 1,
     panX: 0,
     panY: 0,
@@ -87,6 +271,7 @@
     dragStartY: 0
   };
 
+  // DOM Elements
   const viewport = document.getElementById('stage-viewport');
   const canvasFrame = document.getElementById('stage-canvas-frame');
   const filenameEl = document.getElementById('stage-filename');
@@ -102,6 +287,7 @@
   const infoDrawer = document.getElementById('stage-info-drawer');
   const fileInput = document.getElementById('local-svg-input');
   const sampleButtons = Array.from(document.querySelectorAll('[data-sample]'));
+  const langToggleBtn = document.getElementById('lang-toggle-btn');
 
   const infoFields = {
     name: document.getElementById('info-name'),
@@ -111,6 +297,40 @@
     nodes: document.getElementById('info-nodes'),
     playback: document.getElementById('info-playback')
   };
+
+  // Screenshot Lightbox Elements
+  const lightboxModal = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const screenCards = Array.from(document.querySelectorAll('.screen-card'));
+
+  function setLanguage(targetLang) {
+    state.lang = targetLang === 'ar' ? 'ar' : 'en';
+    localStorage.setItem('svgv_lang', state.lang);
+
+    const isAr = state.lang === 'ar';
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+    const t = I18N[state.lang];
+
+    // Update all elements with data-i18n
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) {
+        el.innerHTML = t[key];
+      }
+    });
+
+    if (langToggleBtn) {
+      langToggleBtn.textContent = t.langBtn;
+      langToggleBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التحويل إلى العربية');
+    }
+
+    // Refresh active stage labels
+    updateControls();
+  }
 
   function applyTransform() {
     canvasFrame.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
@@ -126,7 +346,13 @@
 
     playBtn.hidden = !state.animated;
     animBadgeEl.hidden = !state.animated;
-    animBadgeEl.textContent = state.playing ? '• Animated' : '• Paused';
+
+    const t = I18N[state.lang];
+    const animatedLabel = state.playing
+      ? (state.lang === 'ar' ? '• متحرك' : '• Animated')
+      : (state.lang === 'ar' ? '• متوقف' : '• Paused');
+
+    animBadgeEl.textContent = animatedLabel;
     animBadgeEl.classList.toggle('is-paused', !state.playing);
     playBtn.setAttribute('aria-pressed', String(state.playing));
     playBtn.setAttribute('aria-label', state.playing ? 'Pause animation' : 'Play animation');
@@ -161,7 +387,9 @@
     infoFields.dimensions.textContent = meta.dimensions;
     infoFields.viewbox.textContent = meta.viewBox;
     infoFields.nodes.textContent = String(meta.nodes);
-    infoFields.playback.textContent = meta.animated ? 'Animated' : 'Static';
+    infoFields.playback.textContent = meta.animated
+      ? (state.lang === 'ar' ? 'متحرك' : 'Animated')
+      : (state.lang === 'ar' ? 'ثابت' : 'Static');
 
     applyTransform();
     updateControls();
@@ -218,6 +446,7 @@
     };
   }
 
+  // Sample tab clicks
   sampleButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-sample');
@@ -227,6 +456,7 @@
     });
   });
 
+  // Local file upload
   if (fileInput) {
     const uploadLabel = fileInput.closest('label');
     if (uploadLabel) {
@@ -253,6 +483,7 @@
     });
   }
 
+  // Zoom / Pan controls
   zoomInBtn.addEventListener('click', () => {
     state.zoom = Math.min(4, +(state.zoom * 1.25).toFixed(2));
     applyTransform();
@@ -321,5 +552,46 @@
     state.dragging = false;
   });
 
+  // Language switcher button
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      setLanguage(state.lang === 'en' ? 'ar' : 'en');
+    });
+  }
+
+  // Screenshot Lightbox Modal
+  screenCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
+      const title = card.querySelector('h3');
+      if (!img || !lightboxModal) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxTitle.textContent = title ? title.textContent : '';
+      lightboxModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    if (!lightboxModal) return;
+    lightboxModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxModal) {
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightboxModal && !lightboxModal.hidden) {
+      closeLightbox();
+    }
+  });
+
+  // Initialize Language & Vector
+  setLanguage(state.lang);
   loadVector(SAMPLES.orbital);
 })();

@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 820" width="400" height="820">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap');
+      text {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Device Frame (Matte Charcoal with rounded corners) -->
+  <rect x="8" y="8" width="384" height="804" rx="44" fill="#101010" stroke="#252829" stroke-width="3"/>
+  <rect x="12" y="12" width="376" height="796" rx="40" fill="#101010"/>
+
+  <!-- Status Bar -->
+  <g transform="translate(32, 28)">
+    <text x="0" y="8" fill="#F2F2F2" font-size="12" font-weight="600">09:41</text>
+    <!-- Icons (Signal, Wifi, Battery) -->
+    <g transform="translate(300, -2)" fill="#F2F2F2">
+      <!-- Wifi -->
+      <path d="M12 2C8 2 4.4 3.6 1.7 6.3L12 18.7 22.3 6.3C19.6 3.6 16 2 12 2z" transform="scale(0.7)"/>
+      <!-- Battery -->
+      <rect x="22" y="1" width="16" height="9" rx="2.5" fill="none" stroke="#F2F2F2" stroke-width="1.2"/>
+      <rect x="24" y="3" width="11" height="5" rx="1" fill="#D0F36A"/>
+      <path d="M39 4v3" stroke="#F2F2F2" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <!-- App Header -->
+  <g transform="translate(28, 56)">
+    <!-- Brand Mark (Diamond + Bezier) -->
+    <rect width="32" height="32" rx="9" fill="#1B1B1B" stroke="#2A2A2A" stroke-width="1"/>
+    <path d="M16 6 L26 16 L16 26 L6 16 Z" fill="none" stroke="#D0F36A" stroke-width="1.6"/>
+    <path d="M11 19 C14 12, 18 20, 21 13" fill="none" stroke="#F2F2F2" stroke-width="1.4" stroke-linecap="round"/>
+
+    <!-- Title & Subtitle -->
+    <text x="42" y="16" fill="#F2F2F2" font-size="16" font-weight="700">SVG Viewer</text>
+    <text x="42" y="29" fill="#A0A0A0" font-size="11" font-weight="500">All Files • 18 SVGs</text>
+
+    <!-- Search Button -->
+    <circle cx="288" cy="16" r="18" fill="#242424"/>
+    <circle cx="286" cy="14" r="5" fill="none" stroke="#F2F2F2" stroke-width="1.5"/>
+    <line x1="290" y1="18" x2="294" y2="22" stroke="#F2F2F2" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Overflow Menu -->
+    <circle cx="330" cy="10" r="1.8" fill="#A0A0A0"/>
+    <circle cx="330" cy="16" r="1.8" fill="#A0A0A0"/>
+    <circle cx="330" cy="22" r="1.8" fill="#A0A0A0"/>
+  </g>
+
+  <!-- Filter Chips Row -->
+  <g transform="translate(28, 108)">
+    <!-- ALL (Selected Lime Pill) -->
+    <rect width="52" height="32" rx="16" fill="#D0F36A"/>
+    <text x="18" y="20" fill="#171717" font-size="12" font-weight="700">All</text>
+
+    <!-- RECENT -->
+    <g transform="translate(60, 0)">
+      <rect width="76" height="32" rx="16" fill="#242424"/>
+      <text x="18" y="20" fill="#A0A0A0" font-size="12" font-weight="600">Recent</text>
+    </g>
+
+    <!-- FAVORITES -->
+    <g transform="translate(144, 0)">
+      <rect width="88" height="32" rx="16" fill="#242424"/>
+      <text x="18" y="20" fill="#A0A0A0" font-size="12" font-weight="600">Favorites</text>
+    </g>
+  </g>
+
+  <!-- Folders Section -->
+  <g transform="translate(28, 160)">
+    <text x="0" y="14" fill="#F2F2F2" font-size="14" font-weight="700">Folders</text>
+
+    <!-- Folder Card 1: Icons -->
+    <g transform="translate(0, 24)">
+      <rect width="166" height="84" rx="18" fill="#1B1B1B" stroke="#262626" stroke-width="1"/>
+      <path d="M16 18 h18 l6 6 h30 a4 4 0 0 1 4 4 v26 a4 4 0 0 1 -4 4 h-54 a4 4 0 0 1 -4 -4 z" fill="#2B3320" stroke="#D0F36A" stroke-width="1.2"/>
+      <text x="16" y="56" fill="#F2F2F2" font-size="13" font-weight="700">UI Icons</text>
+      <text x="16" y="71" fill="#A0A0A0" font-size="11" font-weight="500">12 SVGs</text>
+    </g>
+
+    <!-- Folder Card 2: Illustrations -->
+    <g transform="translate(178, 24)">
+      <rect width="166" height="84" rx="18" fill="#1B1B1B" stroke="#262626" stroke-width="1"/>
+      <path d="M16 18 h18 l6 6 h30 a4 4 0 0 1 4 4 v26 a4 4 0 0 1 -4 4 h-54 a4 4 0 0 1 -4 -4 z" fill="#242424" stroke="#555555" stroke-width="1.2"/>
+      <text x="16" y="56" fill="#F2F2F2" font-size="13" font-weight="700">Illustrations</text>
+      <text x="16" y="71" fill="#A0A0A0" font-size="11" font-weight="500">6 SVGs</text>
+    </g>
+  </g>
+
+  <!-- Files Section Header -->
+  <g transform="translate(28, 292)">
+    <text x="0" y="16" fill="#F2F2F2" font-size="14" font-weight="700">SVG Files</text>
+    <!-- Sort Chip -->
+    <rect x="240" y="0" width="104" height="26" rx="13" fill="#242424"/>
+    <text x="254" y="17" fill="#A0A0A0" font-size="10.5" font-weight="600">Most recent ▼</text>
+  </g>
+
+  <!-- File Rows List -->
+  <g transform="translate(28, 326)">
+    <!-- Row 1: orbital-beacon.svg -->
+    <g transform="translate(0, 0)">
+      <rect width="344" height="68" rx="18" fill="#1B1B1B" stroke="#282828" stroke-width="1"/>
+      <!-- Thumbnail with live vector mini -->
+      <rect x="12" y="12" width="44" height="44" rx="12" fill="#242424"/>
+      <circle cx="34" cy="34" r="14" fill="none" stroke="#D0F36A" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <path d="M34 23 L41 34 L34 45 L27 34 Z" fill="none" stroke="#D0F36A" stroke-width="1.2"/>
+      <!-- Text -->
+      <text x="68" y="30" fill="#F2F2F2" font-size="13" font-weight="700">orbital-beacon.svg</text>
+      <text x="68" y="48" fill="#A0A0A0" font-size="11" class="mono">1.4 KB • 240 × 240 • Animated</text>
+      <!-- Heart (Favorite) -->
+      <path d="M298 30 a3 3 0 0 0 -4.2 0 l-1.8 1.8 -1.8 -1.8 a3 3 0 0 0 -4.2 4.2 l6 6 6 -6 a3 3 0 0 0 0 -4.2 z" fill="#D0F36A"/>
+      <!-- More dots -->
+      <circle cx="324" cy="30" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="34" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="38" r="1.5" fill="#666666"/>
+    </g>
+
+    <!-- Row 2: bezier-crest.svg -->
+    <g transform="translate(0, 76)">
+      <rect width="344" height="68" rx="18" fill="#1B1B1B" stroke="#282828" stroke-width="1"/>
+      <!-- Thumbnail -->
+      <rect x="12" y="12" width="44" height="44" rx="12" fill="#242424"/>
+      <rect x="23" y="23" width="22" height="22" rx="5" fill="none" stroke="#F2F2F2" stroke-width="1.2"/>
+      <path d="M26 38 C29 27, 39 41, 42 29" fill="none" stroke="#D0F36A" stroke-width="1.2"/>
+      <!-- Text -->
+      <text x="68" y="30" fill="#F2F2F2" font-size="13" font-weight="700">bezier-crest.svg</text>
+      <text x="68" y="48" fill="#A0A0A0" font-size="11" class="mono">1.1 KB • 240 × 240 • 9 nodes</text>
+      <!-- Heart -->
+      <path d="M298 30 a3 3 0 0 0 -4.2 0 l-1.8 1.8 -1.8 -1.8 a3 3 0 0 0 -4.2 4.2 l6 6 6 -6 a3 3 0 0 0 0 -4.2 z" fill="#D0F36A"/>
+      <!-- More dots -->
+      <circle cx="324" cy="30" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="34" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="38" r="1.5" fill="#666666"/>
+    </g>
+
+    <!-- Row 3: vector-dial.svg -->
+    <g transform="translate(0, 152)">
+      <rect width="344" height="68" rx="18" fill="#1B1B1B" stroke="#282828" stroke-width="1"/>
+      <!-- Thumbnail -->
+      <rect x="12" y="12" width="44" height="44" rx="12" fill="#242424"/>
+      <circle cx="34" cy="34" r="13" fill="none" stroke="#888888" stroke-width="1.2"/>
+      <polygon points="34,25 38,34 34,32 30,34" fill="#D0F36A"/>
+      <!-- Text -->
+      <text x="68" y="30" fill="#F2F2F2" font-size="13" font-weight="700">vector-dial.svg</text>
+      <text x="68" y="48" fill="#A0A0A0" font-size="11" class="mono">1.6 KB • 240 × 240 • Animated</text>
+      <!-- Heart (Outlined) -->
+      <path d="M298 30 a3 3 0 0 0 -4.2 0 l-1.8 1.8 -1.8 -1.8 a3 3 0 0 0 -4.2 4.2 l6 6 6 -6 a3 3 0 0 0 0 -4.2 z" fill="none" stroke="#666666" stroke-width="1.2"/>
+      <!-- More dots -->
+      <circle cx="324" cy="30" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="34" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="38" r="1.5" fill="#666666"/>
+    </g>
+
+    <!-- Row 4: geometry-matrix.svg -->
+    <g transform="translate(0, 228)">
+      <rect width="344" height="68" rx="18" fill="#1B1B1B" stroke="#282828" stroke-width="1"/>
+      <!-- Thumbnail -->
+      <rect x="12" y="12" width="44" height="44" rx="12" fill="#242424"/>
+      <rect x="25" y="25" width="8" height="8" rx="2" fill="#D0F36A"/>
+      <rect x="35" y="25" width="8" height="8" rx="2" fill="#555555"/>
+      <rect x="25" y="35" width="8" height="8" rx="2" fill="#555555"/>
+      <rect x="35" y="35" width="8" height="8" rx="2" fill="#D0F36A"/>
+      <!-- Text -->
+      <text x="68" y="30" fill="#F2F2F2" font-size="13" font-weight="700">geometry-matrix.svg</text>
+      <text x="68" y="48" fill="#A0A0A0" font-size="11" class="mono">2.8 KB • 320 × 320 • 36 nodes</text>
+      <!-- Heart (Outlined) -->
+      <path d="M298 30 a3 3 0 0 0 -4.2 0 l-1.8 1.8 -1.8 -1.8 a3 3 0 0 0 -4.2 4.2 l6 6 6 -6 a3 3 0 0 0 0 -4.2 z" fill="none" stroke="#666666" stroke-width="1.2"/>
+      <!-- More dots -->
+      <circle cx="324" cy="30" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="34" r="1.5" fill="#666666"/>
+      <circle cx="324" cy="38" r="1.5" fill="#666666"/>
+    </g>
+  </g>
+
+  <!-- Floating Action Button (FAB) -->
+  <g transform="translate(308, 690)">
+    <circle cx="28" cy="28" r="28" fill="#D0F36A" filter="drop-shadow(0 6px 12px rgba(208,243,106,0.35))"/>
+    <line x1="28" y1="18" x2="28" y2="38" stroke="#101010" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="18" y1="28" x2="38" y2="28" stroke="#101010" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Android Navigation Bar (Gesture Pill) -->
+  <g transform="translate(160, 792)">
+    <rect width="80" height="4" rx="2" fill="#444444"/>
+  </g>
+</svg>

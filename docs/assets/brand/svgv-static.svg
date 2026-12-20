@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="staticCanvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141718"/>
+      <stop offset="100%" stop-color="#0E1011"/>
+    </linearGradient>
+    <linearGradient id="staticAccentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D0F36A"/>
+      <stop offset="100%" stop-color="#9EE036"/>
+    </linearGradient>
+    <radialGradient id="staticLoupeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D0F36A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D0F36A" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap');
+      .mono-label {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        fill: #8E9994;
+      }
+      .accent-label {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        fill: #D0F36A;
+      }
+    </style>
+  </defs>
+
+  <!-- Stage Canvas Surface -->
+  <rect x="8" y="8" width="584" height="384" rx="24" fill="url(#staticCanvasBg)" stroke="#232729" stroke-width="1.5"/>
+
+  <!-- Technical Coordinate Grid -->
+  <g stroke="#1A1E20" stroke-width="1">
+    <line x1="8" y1="80" x2="592" y2="80"/>
+    <line x1="8" y1="140" x2="592" y2="140"/>
+    <line x1="8" y1="200" x2="592" y2="200"/>
+    <line x1="8" y1="260" x2="592" y2="260"/>
+    <line x1="8" y1="320" x2="592" y2="320"/>
+
+    <line x1="100" y1="8" x2="100" y2="392"/>
+    <line x1="200" y1="8" x2="200" y2="392"/>
+    <line x1="300" y1="8" x2="300" y2="392"/>
+    <line x1="400" y1="8" x2="400" y2="392"/>
+    <line x1="500" y1="8" x2="500" y2="392"/>
+  </g>
+
+  <!-- Axis ticks & Coordinate metadata -->
+  <g>
+    <text x="24" y="34" class="mono-label">VIEWPORT [0, 0, 600, 400]</text>
+    <text x="440" y="34" class="accent-label">SCALE: 250% • PRECISION</text>
+    <circle cx="300" cy="200" r="3" fill="#D0F36A"/>
+  </g>
+
+  <!-- Geometric Vector Constellation -->
+  <g>
+    <circle cx="300" cy="200" r="140" fill="none" stroke="#252A2D" stroke-width="1" stroke-dasharray="4 6"/>
+    <circle cx="300" cy="200" r="95" fill="none" stroke="#2D3337" stroke-width="1"/>
+    <polygon points="300,60 440,200 300,340 160,200" fill="none" stroke="#2D3337" stroke-width="1.2"/>
+  </g>
+
+  <!-- Inspection Beam -->
+  <g opacity="0.65">
+    <line x1="300" y1="200" x2="435" y2="75" stroke="#D0F36A" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="435" cy="75" r="3" fill="#D0F36A"/>
+  </g>
+
+  <!-- Articulated Cubic Bézier Vector Curve -->
+  <g>
+    <line x1="140" y1="250" x2="210" y2="120" stroke="#48514D" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="460" y1="150" x2="380" y2="280" stroke="#48514D" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="210" cy="120" r="4.5" fill="#48514D"/>
+    <circle cx="380" cy="280" r="4.5" fill="#48514D"/>
+
+    <path d="M140 250 C210 120, 380 280, 460 150" fill="none" stroke="url(#staticAccentGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <circle cx="140" cy="250" r="7" fill="#F2F4F3" stroke="#141718" stroke-width="2.5"/>
+    <circle cx="460" cy="150" r="7" fill="#D0F36A" stroke="#141718" stroke-width="2.5"/>
+
+    <text x="110" y="278" class="mono-label">P0 (140, 250)</text>
+    <text x="440" y="132" class="mono-label">P3 (460, 150)</text>
+  </g>
+
+  <!-- Precision Inspection Loupe -->
+  <g transform="translate(300, 185)">
+    <circle cx="0" cy="0" r="44" fill="url(#staticLoupeGlow)"/>
+    <circle cx="0" cy="0" r="44" fill="none" stroke="#D0F36A" stroke-width="2" stroke-dasharray="8 3"/>
+    <line x1="-14" y1="0" x2="14" y2="0" stroke="#F2F4F3" stroke-width="1.2"/>
+    <line x1="0" y1="-14" x2="0" y2="14" stroke="#F2F4F3" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="2.5" fill="#D0F36A"/>
+
+    <rect x="24" y="-36" width="94" height="22" rx="11" fill="#1B1F20" stroke="#373E40" stroke-width="1"/>
+    <text x="36" y="-22" class="accent-label">ZOOM 16×</text>
+  </g>
+
+  <!-- Viewport Bounding Corners -->
+  <g stroke="#D0F36A" stroke-width="2" stroke-linecap="round">
+    <path d="M48 72 L48 56 L64 56"/>
+    <path d="M552 72 L552 56 L536 56"/>
+    <path d="M48 328 L48 344 L64 344"/>
+    <path d="M552 328 L552 344 L536 344"/>
+  </g>
+
+  <!-- Footer Technical Status Bar -->
+  <g transform="translate(24, 372)">
+    <text x="0" y="0" class="mono-label">SVG ENGINE: ANDROID_SVG 1.4 + HYBRID MOTION PLAYBACK</text>
+    <text x="430" y="0" class="mono-label">PERMANENT DARK #0B0C0D</text>
+  </g>
+</svg>

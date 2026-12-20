@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 820" width="400" height="820">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap');
+      text {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
+
+  <!-- Device Frame (Matte Charcoal with rounded corners) -->
+  <rect x="8" y="8" width="384" height="804" rx="44" fill="#101010" stroke="#252829" stroke-width="3"/>
+  <rect x="12" y="12" width="376" height="796" rx="40" fill="#101010"/>
+
+  <!-- Dimmed Background Vector Viewer -->
+  <g opacity="0.18">
+    <circle cx="200" cy="220" r="100" fill="none" stroke="#D0F36A" stroke-width="2"/>
+    <path d="M200 130 L290 220 L200 310 L110 220 Z" fill="none" stroke="#D0F36A" stroke-width="3"/>
+  </g>
+
+  <!-- Status Bar -->
+  <g transform="translate(32, 28)">
+    <text x="0" y="8" fill="#F2F2F2" font-size="12" font-weight="600">09:41</text>
+    <g transform="translate(300, -2)" fill="#F2F2F2">
+      <path d="M12 2C8 2 4.4 3.6 1.7 6.3L12 18.7 22.3 6.3C19.6 3.6 16 2 12 2z" transform="scale(0.7)"/>
+      <rect x="22" y="1" width="16" height="9" rx="2.5" fill="none" stroke="#F2F2F2" stroke-width="1.2"/>
+      <rect x="24" y="3" width="11" height="5" rx="1" fill="#D0F36A"/>
+      <path d="M39 4v3" stroke="#F2F2F2" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <!-- Scrim overlay -->
+  <rect x="12" y="12" width="376" height="796" rx="40" fill="#000000" fill-opacity="0.6"/>
+
+  <!-- FileInfoBottomSheet Modal Sheet -->
+  <g transform="translate(16, 240)">
+    <!-- Sheet Surface with elevated background -->
+    <rect width="368" height="556" rx="28" fill="#1E1E1E" stroke="#333333" stroke-width="1"/>
+
+    <!-- Drag Handle -->
+    <rect x="160" y="12" width="48" height="4" rx="2" fill="#555555"/>
+
+    <!-- Sheet Header -->
+    <g transform="translate(24, 40)">
+      <text x="0" y="18" fill="#F2F2F2" font-size="18" font-weight="800">File Information</text>
+      <!-- Close button -->
+      <circle cx="304" cy="12" r="15" fill="#292929"/>
+      <line x1="299" y1="7" x2="309" y2="17" stroke="#A0A0A0" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="309" y1="7" x2="299" y2="17" stroke="#A0A0A0" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Info Metadata Rows Table Card -->
+    <g transform="translate(20, 84)">
+      <rect width="328" height="384" rx="20" fill="#242424" stroke="#2E2E2E" stroke-width="1"/>
+
+      <!-- Row 1: File name -->
+      <g transform="translate(16, 32)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">File name</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="700" text-anchor="end">orbital-beacon.svg</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 2: File size -->
+      <g transform="translate(16, 80)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">File size</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="600" class="mono" text-anchor="end">1.4 KB (1,480 B)</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 3: Dimensions -->
+      <g transform="translate(16, 128)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">SVG dimensions</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="600" class="mono" text-anchor="end">240 × 240 px</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 4: ViewBox -->
+      <g transform="translate(16, 176)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">ViewBox</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="600" class="mono" text-anchor="end">0 0 240 240</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 5: Aspect Ratio -->
+      <g transform="translate(16, 224)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">Aspect ratio</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="600" class="mono" text-anchor="end">1:1 (Square)</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 6: Vector Nodes -->
+      <g transform="translate(16, 272)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">Vector nodes</text>
+        <text x="296" y="0" fill="#F2F2F2" font-size="12.5" font-weight="600" class="mono" text-anchor="end">11 elements</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 7: Playback Mode -->
+      <g transform="translate(16, 320)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">Playback</text>
+        <text x="296" y="0" fill="#D0F36A" font-size="12.5" font-weight="700" text-anchor="end">Animated (SMIL / CSS)</text>
+        <line x1="0" y1="16" x2="296" y2="16" stroke="#2E2E2E" stroke-width="1"/>
+      </g>
+
+      <!-- Row 8: Security & Privacy -->
+      <g transform="translate(16, 360)">
+        <text x="0" y="0" fill="#A0A0A0" font-size="12.5" font-weight="500">Privacy</text>
+        <text x="296" y="0" fill="#A0A0A0" font-size="11" font-weight="600" text-anchor="end">Local only • Zero network</text>
+      </g>
+    </g>
+
+    <!-- Close / OK Button -->
+    <g transform="translate(20, 484)">
+      <rect width="328" height="46" rx="23" fill="#D0F36A"/>
+      <text x="164" y="28" fill="#101010" font-size="14" font-weight="700" text-anchor="middle">Done</text>
+    </g>
+  </g>
+
+  <!-- Android Navigation Bar (Gesture Pill) -->
+  <g transform="translate(160, 792)">
+    <rect width="80" height="4" rx="2" fill="#444444"/>
+  </g>
+</svg>
